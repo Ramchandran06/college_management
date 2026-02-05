@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Management - College Admin</title>
+    <link rel="stylesheet" href="admin_dashboard.css" />
+    <link rel="stylesheet" href="attendance.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header Container -->
+      <div id="headerContainer"></div>
+
+      <!-- Main Container -->
+      <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+          <nav class="sidebar-nav">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="admin_dashboard.html" class="nav-link">
+                  <i class="fas fa-home nav-icon"></i>
+                  <span class="nav-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="students.html" class="nav-link">
+                  <i class="fas fa-user-graduate nav-icon"></i>
+                  <span class="nav-text">Students</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="faculty.html" class="nav-link">
+                  <i class="fas fa-chalkboard-teacher nav-icon"></i>
+                  <span class="nav-text">Faculty</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="courses.html" class="nav-link">
+                  <i class="fas fa-book nav-icon"></i>
+                  <span class="nav-text">Courses</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link active">
+                  <i class="fas fa-clipboard-check nav-icon"></i>
+                  Attendance
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="exams.html" class="nav-link">
+                  <i class="fas fa-pencil-alt nav-icon"></i>
+                  <span class="nav-text">Exams</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="fees.html" class="nav-link">
+                  <i class="fas fa-rupee-sign nav-icon"></i>
+                  <span class="nav-text">Fees</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="timetable.html" class="nav-link">
+                  <i class="fas fa-calendar-alt nav-icon"></i>
+                  <span class="nav-text">Timetable</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="events.html" class="nav-link">
+                  <i class="fas fa-bullhorn nav-icon"></i>
+                  <span class="nav-text">Events</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html" class="nav-link">
+                  <i class="fas fa-door-open nav-icon"></i>
+                  <span class="nav-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Ultra Modern Page Header -->
+          <section class="page-header">
+            <div class="page-title-container">
+              <h1>Attendance Management</h1>
+              <p class="page-subtitle">
+                Track and manage student attendance with real-time insights and
+                analytics
+              </p>
+            </div>
+            <div class="page-actions">
+              <button
+                class="btn btn-primary"
+                onclick="openMarkAttendanceModal()"
+              >
+                <i class="fas fa-user-check"></i>
+                Mark Attendance
+              </button>
+            </div>
+          </section>
+
+          <!-- Date & Filter Controls -->
+          <section class="controls-section">
+            <div class="controls-card">
+              <div class="date-controls">
+                <div class="control-group">
+                  <label class="control-label">
+                    <i class="fas fa-calendar-alt"></i>
+                    Select Date
+                  </label>
+                  <input type="date" id="attendanceDate" class="date-input" />
+                </div>
+                <div class="control-group">
+                  <label class="control-label">
+                    <i class="fas fa-clock"></i>
+                    Time Slot
+                  </label>
+                  <select id="timeSlot" class="time-select">
+                    <option value="all">All Sessions</option>
+                    <option value="morning">Morning (9:00-12:00)</option>
+                    <option value="afternoon">Afternoon (1:00-4:00)</option>
+                    <option value="evening">Evening (4:30-6:30)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-controls">
+                <select id="courseFilter" class="filter-select">
+                  <option value="all">All Courses</option>
+                </select>
+                <select id="classFilter" class="filter-select">
+                  <option value="all">All Classes</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                </select>
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                  <i class="fas fa-times"></i>
+                  Clear
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Beautiful Stats Cards -->
+          <section class="stats-section">
+            <div class="stats-grid-attendance">
+              <div class="stat-card present-card">
+                <div class="stat-header">
+                  <div class="stat-title">Present Today</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-user-check"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="presentCount">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-arrow-up"></i>
+                  <span id="presentPercentage">0%</span>
+                </div>
+              </div>
+
+              <div class="stat-card absent-card">
+                <div class="stat-header">
+                  <div class="stat-title">Absent Today</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-user-times"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="absentCount">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-arrow-down"></i>
+                  <span id="absentPercentage">0%</span>
+                </div>
+              </div>
+
+              <div class="stat-card late-card">
+                <div class="stat-header">
+                  <div class="stat-title">Late Arrivals</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="lateCount">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-arrow-right"></i>
+                  <span>Students</span>
+                </div>
+              </div>
+
+              <div class="stat-card total-card">
+                <div class="stat-header">
+                  <div class="stat-title">Total Students</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-graduation-cap"></i>
+                  <span>Enrolled</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Premium Attendance Table -->
+          <section class="table-section">
+            <div class="table-card">
+              <div class="table-header">
+                <h2 class="table-title">Student Attendance</h2>
+                <div class="table-actions">
+                  <button
+                    class="btn btn-secondary"
+                    onclick="exportAttendance()"
+                  >
+                    <i class="fas fa-download"></i>
+                    Export Report
+                  </button>
+                  <button
+                    class="btn btn-secondary"
+                    onclick="refreshAttendance()"
+                  >
+                    <i class="fas fa-refresh"></i>
+                    Refresh
+                  </button>
+                  <!-- <button
+                    class="btn btn-primary"
+                    onclick="bulkMarkAttendance()"
+                  >
+                    <i class="fas fa-users-check"></i>
+                    Bulk Mark
+                  </button> -->
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <div class="table-scroll-container">
+                  <table class="modern-table">
+                    <thead>
+                      <tr>
+                        <!-- <th>
+                        <input
+                          type="checkbox"
+                          id="selectAll"
+                          onchange="toggleSelectAll()"
+                        />
+                      </th> -->
+                        <th>Student ID</th>
+                        <th>Student Details</th>
+                        <th>Course</th>
+                        <th>Class</th>
+                        <th>Time In</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                      <!-- Attendance data will be populated here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Enhanced Empty State -->
+              <div class="empty-state" id="emptyState" style="display: none">
+                <div class="empty-icon">
+                  <i class="fas fa-clipboard-check"></i>
+                </div>
+                <h3>No Attendance Records Found</h3>
+                <p>
+                  Start taking attendance for today's classes to see records
+                  here
+                </p>
+                <button
+                  class="btn btn-primary"
+                  onclick="openMarkAttendanceModal()"
+                >
+                  <i class="fas fa-user-check"></i>
+                  Mark First Attendance
+                </button>
+              </div>
+
+              <!-- Table Footer -->
+              <div class="table-footer">
+                <div class="table-info">
+                  <span id="tableInfo">Showing 0 of 0 attendance records</span>
+                </div>
+                <div class="pagination" id="pagination">
+                  <!-- Pagination will be generated here -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div class="modal-overlay" id="attendanceModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">Mark Attendance</h3>
+          <button class="modal-close" onclick="closeAttendanceModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="attendanceForm" class="attendance-form">
+            <div class="form-grid-two-column">
+              <div class="form-group">
+                <label class="form-label" for="modalCourseSelect"
+                  >Course *</label
+                >
+                <select
+                  id="modalCourseSelect"
+                  name="course"
+                  class="form-select"
+                  required
+                  onchange="loadStudentsForCourse()"
+                >
+                  <option value="">Select Course</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modalClassSelect">Class *</label>
+                <select
+                  id="modalClassSelect"
+                  name="class"
+                  class="form-select"
+                  required
+                >
+                  <option value="">Select Class</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modalDateSelect">Date *</label>
+                <input
+                  type="date"
+                  id="modalDateSelect"
+                  name="date"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="modalTimeSelect"
+                  >Time Slot *</label
+                >
+                <select
+                  id="modalTimeSelect"
+                  name="timeSlot"
+                  class="form-select"
+                  required
+                >
+                  <option value="">Select Time Slot</option>
+                  <option value="morning">Morning (9:00-12:00)</option>
+                  <option value="afternoon">Afternoon (1:00-4:00)</option>
+                  <option value="evening">Evening (4:30-6:30)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="students-list" id="studentsList">
+              <!-- Students will be populated here -->
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeAttendanceModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            onclick="markAllPresent()"
+          >
+            <i class="fas fa-check-double"></i>
+            Mark All Present
+          </button>
+          <button
+            type="submit"
+            form="attendanceForm"
+            class="btn btn-primary"
+            id="saveAttendanceBtn"
+          >
+            <i class="fas fa-save"></i>
+            Save Attendance
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bulk Mark Modal -->
+    <div class="modal-overlay" id="bulkModal">
+      <div class="modal modal-small">
+        <div class="modal-header">
+          <h3 class="modal-title">Bulk Mark Attendance</h3>
+          <button class="modal-close" onclick="closeBulkModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="bulk-actions-content">
+            <p>
+              Select action for <span id="selectedCount">0</span> selected
+              students:
+            </p>
+            <div class="bulk-buttons">
+              <button
+                class="btn btn-success"
+                onclick="bulkMarkStatus('Present')"
+              >
+                <i class="fas fa-check"></i>
+                Mark Present
+              </button>
+              <button class="btn btn-danger" onclick="bulkMarkStatus('Absent')">
+                <i class="fas fa-times"></i>
+                Mark Absent
+              </button>
+              <button class="btn btn-warning" onclick="bulkMarkStatus('Late')">
+                <i class="fas fa-clock"></i>
+                Mark Late
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeBulkModal()"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Attendance History Modal -->
+    <div class="modal-overlay" id="historyModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">Attendance History</h3>
+          <button class="modal-close" onclick="closeHistoryModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="history-content" id="historyContent">
+            <!-- History will be populated here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeHistoryModal()"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="common-header.js"></script>
+    <script src="localStorage-manager.js"></script>
+    <script src="attendance.js"></script>
+  </body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses & Subjects - College Admin</title>
+    <link rel="stylesheet" href="admin_dashboard.css" />
+    <link rel="stylesheet" href="courses.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header Container -->
+      <div id="headerContainer"></div>
+
+      <!-- Main Container -->
+      <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+          <nav class="sidebar-nav">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="admin_dashboard.html" class="nav-link">
+                  <i class="fas fa-home nav-icon"></i>
+                  <span class="nav-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="students.html" class="nav-link">
+                  <i class="fas fa-user-graduate nav-icon"></i>
+                  <span class="nav-text">Students</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="faculty.html" class="nav-link">
+                  <i class="fas fa-chalkboard-teacher nav-icon"></i>
+                  <span class="nav-text">Faculty</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="courses.html" class="nav-link active">
+                  <i class="fas fa-book-open nav-icon"></i>
+                  Courses
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="attendance.html" class="nav-link">
+                  <i class="fas fa-clipboard-check nav-icon"></i>
+                  <span class="nav-text">Attendance</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="exams.html" class="nav-link">
+                  <i class="fas fa-pencil-alt nav-icon"></i>
+                  <span class="nav-text">Exams</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="fees.html" class="nav-link">
+                  <i class="fas fa-rupee-sign nav-icon"></i>
+                  <span class="nav-text">Fees</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="timetable.html" class="nav-link">
+                  <i class="fas fa-calendar-alt nav-icon"></i>
+                  <span class="nav-text">Timetable</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="events.html" class="nav-link">
+                  <i class="fas fa-bullhorn nav-icon"></i>
+                  <span class="nav-text">Events</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="settings-ultra-modern.html" class="nav-link">
+                  <i class="fas fa-cogs nav-icon"></i>
+                  <span class="nav-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Modern Page Header -->
+          <section class="page-header">
+            <div class="page-header-content">
+              <div class="page-title-wrapper">
+                <h1 class="page-title">Courses & Subjects</h1>
+                <p class="page-subtitle">
+                  Manage academic programs and subject structures with advanced
+                  tools
+                </p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-primary" onclick="openAddCourseModal()">
+                  <i class="fas fa-graduation-cap"></i>
+                  Add New Course
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Modern Stats Cards -->
+          <section class="stats-section">
+            <div class="stats-grid">
+              <div class="stat-card stat-primary">
+                <div class="stat-icon-wrapper">
+                  <div class="stat-icon">
+                    <i class="fas fa-book-open"></i>
+                  </div>
+                </div>
+                <div class="stat-content">
+                  <div class="stat-value" id="totalCoursesCount">0</div>
+                  <div class="stat-label">Total Courses</div>
+                  <div class="stat-description">Active Programs</div>
+                </div>
+              </div>
+
+              <div class="stat-card stat-success">
+                <div class="stat-icon-wrapper">
+                  <div class="stat-icon">
+                    <i class="fas fa-list"></i>
+                  </div>
+                </div>
+                <div class="stat-content">
+                  <div class="stat-value" id="totalSubjectsCount">0</div>
+                  <div class="stat-label">Total Subjects</div>
+                  <div class="stat-description">Across All Programs</div>
+                </div>
+              </div>
+
+              <div class="stat-card stat-info">
+                <div class="stat-icon-wrapper">
+                  <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                </div>
+                <div class="stat-content">
+                  <div class="stat-value" id="degreeTypesCount">0</div>
+                  <div class="stat-label">Degree Types</div>
+                  <div class="stat-description">Program Levels</div>
+                </div>
+              </div>
+
+              <div class="stat-card stat-warning">
+                <div class="stat-icon-wrapper">
+                  <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                </div>
+                <div class="stat-content">
+                  <div class="stat-value" id="avgDurationCount">0</div>
+                  <div class="stat-label">Avg Duration</div>
+                  <div class="stat-description">Years</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Enhanced Search & Filter Section -->
+          <section class="controls-section">
+            <div class="controls-container">
+              <div class="search-wrapper">
+                <div class="search-input-container">
+                  <i class="fas fa-search search-icon"></i>
+                  <input
+                    type="text"
+                    class="search-input"
+                    id="courseSearchInput"
+                    placeholder="Search courses by name, code, or subject..."
+                  />
+                </div>
+              </div>
+              <div class="filters-wrapper">
+                <select id="degreeFilter" class="filter-select">
+                  <option value="">All Degrees</option>
+                  <option value="Bachelor">Bachelor's</option>
+                  <option value="Master">Master's</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Certificate">Certificate</option>
+                </select>
+                <select id="durationFilter" class="filter-select">
+                  <option value="">All Durations</option>
+                  <option value="1">1 Year</option>
+                  <option value="2">2 Years</option>
+                  <option value="3">3 Years</option>
+                  <option value="4">4 Years</option>
+                </select>
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                  <i class="fas fa-times"></i>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Premium Table Section -->
+          <section class="table-section">
+            <div class="table-container">
+              <div class="table-header">
+                <div class="table-title-wrapper">
+                  <h2 class="table-title">Academic Programs</h2>
+                  <p class="table-subtitle">
+                    Manage course details and enrollment
+                  </p>
+                </div>
+                <div class="table-actions">
+                  <button class="btn btn-outline" onclick="exportCourses()">
+                    <i class="fas fa-download"></i>
+                    <span>Export</span>
+                  </button>
+                  <button
+                    class="btn btn-outline"
+                    onclick="refreshCoursesList()"
+                  >
+                    <i class="fas fa-refresh"></i>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="checkbox-column">
+                        <label class="checkbox-wrapper">
+                          <input
+                            type="checkbox"
+                            id="selectAll"
+                            onchange="toggleSelectAll()"
+                          />
+                          <span class="checkbox-mark"></span>
+                        </label>
+                      </th>
+                      <th class="course-column">Course Details</th>
+                      <th class="degree-column">Degree Type</th>
+                      <th class="duration-column">Duration</th>
+                      <th class="subjects-column">Subjects</th>
+                      <th class="enrollment-column">Enrollment</th>
+                      <th class="actions-column">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coursesTableBody">
+                    <!-- Course data will be populated here -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Enhanced Empty State -->
+              <div class="empty-state" id="emptyState" style="display: none">
+                <div class="empty-state-content">
+                  <div class="empty-state-icon">
+                    <i class="fas fa-book-open"></i>
+                  </div>
+                  <h3 class="empty-state-title">No Courses Found</h3>
+                  <p class="empty-state-description">
+                    Start building your academic catalog by adding your first
+                    course program
+                  </p>
+                  <button
+                    class="btn btn-primary"
+                    onclick="openAddCourseModal()"
+                  >
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Add First Course</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Table Footer -->
+              <div class="table-footer">
+                <div class="table-info">
+                  <span id="tableInfo">Showing 0 of 0 courses</span>
+                </div>
+                <div class="pagination-wrapper">
+                  <div class="pagination" id="pagination">
+                    <!-- Pagination will be generated here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Enhanced Add/Edit Course Modal -->
+    <div class="modal-overlay" id="courseModal">
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-title-wrapper">
+            <h3 class="modal-title" id="courseModalTitle">Add New Course</h3>
+            <p class="modal-subtitle">Fill in the course details below</p>
+          </div>
+          <button class="modal-close" onclick="closeCourseModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="courseForm" class="course-form">
+            <div class="form-section">
+              <h4 class="form-section-title">Basic Information</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="courseName"
+                    >Course Name *</label
+                  >
+                  <input
+                    type="text"
+                    id="courseName"
+                    name="name"
+                    class="form-input"
+                    required
+                    placeholder="B.Sc. Computer Science"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="courseCode"
+                    >Course Code *</label
+                  >
+                  <input
+                    type="text"
+                    id="courseCode"
+                    name="code"
+                    class="form-input"
+                    required
+                    placeholder="CS-101"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="degreeType"
+                    >Degree Type *</label
+                  >
+                  <select
+                    id="degreeType"
+                    name="degreeType"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">Select Degree Type</option>
+                    <option value="Bachelor">Bachelor's Degree</option>
+                    <option value="Master">Master's Degree</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Certificate">Certificate Program</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="duration"
+                    >Duration (Years) *</label
+                  >
+                  <select
+                    id="duration"
+                    name="duration"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">Select Duration</option>
+                    <option value="1">1 Year</option>
+                    <option value="2">2 Years</option>
+                    <option value="3">3 Years</option>
+                    <option value="4">4 Years</option>
+                    <option value="5">5 Years</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="department">Department</label>
+                  <select id="department" name="department" class="form-select">
+                    <option value="">Select Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="English">English Literature</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Management">Business Management</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="maxEnrollment"
+                    >Max Enrollment</label
+                  >
+                  <input
+                    type="number"
+                    id="maxEnrollment"
+                    name="maxEnrollment"
+                    class="form-input"
+                    placeholder="60"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4 class="form-section-title">Course Details</h4>
+              <div class="form-group">
+                <label class="form-label" for="subjects"
+                  >Subjects/Modules *</label
+                >
+                <textarea
+                  id="subjects"
+                  name="subjects"
+                  class="form-textarea"
+                  rows="3"
+                  required
+                  placeholder="Enter subjects separated by commas (e.g., Data Structures, Algorithms, Web Development)"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="description"
+                  >Course Description</label
+                >
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Brief description of the course program and its objectives"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeCourseModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            form="courseForm"
+            class="btn btn-primary"
+            id="saveCourseBtn"
+          >
+            <i class="fas fa-save"></i>
+            <span>Save Course</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal-container modal-small">
+        <div class="modal-header">
+          <div class="modal-title-wrapper">
+            <h3 class="modal-title">Confirm Deletion</h3>
+            <p class="modal-subtitle">This action cannot be undone</p>
+          </div>
+          <button class="modal-close" onclick="closeDeleteModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="delete-confirmation">
+            <div class="delete-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="delete-content">
+              <h4>Are you sure you want to delete this course?</h4>
+              <p>
+                This action is permanent and cannot be undone. All associated
+                data will be removed.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeDeleteModal()"
+          >
+            Cancel
+          </button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+            <i class="fas fa-trash"></i>
+            <span>Delete Course</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-title-wrapper">
+            <h3 class="modal-title">Course Details</h3>
+            <p class="modal-subtitle">Complete course information</p>
+          </div>
+          <button class="modal-close" onclick="closeDetailsModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="course-details-content" id="courseDetailsContent">
+            <!-- Course details will be dynamically generated -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeDetailsModal()"
+          >
+            Close
+          </button>
+          <button type="button" class="btn btn-primary" id="editFromDetailsBtn">
+            <i class="fas fa-edit"></i>
+            <span>Edit Course</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="common-header.js"></script>
+    <script src="localStorage-manager.js"></script>
+    <script src="courses.js"></script>
+  </body>
+</html>

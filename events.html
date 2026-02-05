@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events & Notices - College Admin</title>
+    <link rel="stylesheet" href="admin_dashboard.css" />
+    <link rel="stylesheet" href="events.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header Container -->
+      <div id="headerContainer"></div>
+
+      <!-- Main Container -->
+      <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+          <nav class="sidebar-nav">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="admin_dashboard.html" class="nav-link">
+                  <i class="fas fa-home nav-icon"></i>
+                  <span class="nav-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="students.html" class="nav-link">
+                  <i class="fas fa-user-graduate nav-icon"></i>
+                  <span class="nav-text">Students</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="faculty.html" class="nav-link">
+                  <i class="fas fa-chalkboard-teacher nav-icon"></i>
+                  <span class="nav-text">Faculty</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="courses.html" class="nav-link">
+                  <i class="fas fa-book nav-icon"></i>
+                  <span class="nav-text">Courses</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="attendance.html" class="nav-link">
+                  <i class="fas fa-clipboard-check nav-icon"></i>
+                  <span class="nav-text">Attendance</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="exams.html" class="nav-link">
+                  <i class="fas fa-pencil-alt nav-icon"></i>
+                  <span class="nav-text">Exams</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="fees.html" class="nav-link">
+                  <i class="fas fa-rupee-sign nav-icon"></i>
+                  <span class="nav-text">Fees</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="timetable.html" class="nav-link">
+                  <i class="fas fa-calendar-alt nav-icon"></i>
+                  <span class="nav-text">Timetable</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link active">
+                  <i class="fas fa-bullhorn nav-icon"></i>
+                  Events
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html" class="nav-link">
+                  <i class="fas fa-door-open nav-icon"></i>
+                  <span class="nav-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Ultra Modern Page Header -->
+          <section class="page-header">
+            <div class="page-title-container">
+              <h1>Events & Notices</h1>
+              <p class="page-subtitle">
+                Comprehensive event management with timeline visualization and
+                priority-based announcements
+              </p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" onclick="openAddEventModal()">
+                <i class="fas fa-plus-circle"></i>
+                Create Event
+              </button>
+            </div>
+          </section>
+
+          <!-- Advanced Filter Controls -->
+          <section class="filter-section">
+            <div class="filter-card">
+              <div class="filter-grid">
+                <div class="filter-group">
+                  <label class="filter-label">
+                    <i class="fas fa-search"></i>
+                    Search
+                  </label>
+                  <input
+                    type="text"
+                    id="eventsSearch"
+                    class="filter-input"
+                    placeholder="Search events, notices, or announcements..."
+                  />
+                </div>
+
+                <div class="filter-group">
+                  <label class="filter-label">
+                    <i class="fas fa-tag"></i>
+                    Type
+                  </label>
+                  <select id="typeFilter" class="filter-select">
+                    <option value="all">All Types</option>
+                    <option value="Event">Events</option>
+                    <option value="Notice">Notices</option>
+                    <option value="Announcement">Announcements</option>
+                    <option value="Holiday">Holidays</option>
+                    <option value="Exam">Exam Notice</option>
+                    <option value="Meeting">Meetings</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label class="filter-label">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Priority
+                  </label>
+                  <select id="priorityFilter" class="filter-select">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label class="filter-label">
+                    <i class="fas fa-check-circle"></i>
+                    Status
+                  </label>
+                  <select id="statusFilter" class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Archived">Archived</option>
+                    <option value="Expired">Expired</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label class="filter-label">
+                    <i class="fas fa-calendar"></i>
+                    Date Range
+                  </label>
+                  <select id="dateRangeFilter" class="filter-select">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="this-week">This Week</option>
+                    <option value="this-month">This Month</option>
+                    <option value="past">Past Events</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <button class="btn btn-secondary" onclick="clearAllFilters()">
+                  <i class="fas fa-times"></i>
+                  Clear All
+                </button>
+                <button class="btn btn-secondary" onclick="exportEvents()">
+                  <i class="fas fa-download"></i>
+                  Export
+                </button>
+                <button class="btn btn-secondary" onclick="printCalendar()">
+                  <i class="fas fa-print"></i>
+                  Calendar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Beautiful Events Stats Cards -->
+          <section class="stats-section">
+            <div class="stats-grid-events">
+              <div class="stat-card total-events">
+                <div class="stat-header">
+                  <div class="stat-title">Total Events</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="totalEvents">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-bullhorn"></i>
+                  <span>Published</span>
+                </div>
+              </div>
+
+              <div class="stat-card upcoming-events">
+                <div class="stat-header">
+                  <div class="stat-title">Upcoming Events</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="upcomingEvents">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-arrow-up"></i>
+                  <span>Next 7 Days</span>
+                </div>
+              </div>
+
+              <div class="stat-card active-notices">
+                <div class="stat-header">
+                  <div class="stat-title">Active Notices</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-newspaper"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="activeNotices">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-eye"></i>
+                  <span>Currently Live</span>
+                </div>
+              </div>
+
+              <div class="stat-card high-priority">
+                <div class="stat-header">
+                  <div class="stat-title">High Priority</div>
+                  <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                </div>
+                <div class="stat-value" id="highPriority">0</div>
+                <div class="stat-change">
+                  <i class="fas fa-star"></i>
+                  <span>Urgent Items</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Modern Events Display -->
+          <section class="events-section">
+            <div class="events-header">
+              <h2 class="events-title">Events & Announcements</h2>
+              <div class="view-toggle">
+                <button
+                  class="toggle-btn active"
+                  id="timelineViewBtn"
+                  onclick="switchView('timeline')"
+                >
+                  <i class="fas fa-stream"></i>
+                  Timeline
+                </button>
+                <button
+                  class="toggle-btn"
+                  id="cardViewBtn"
+                  onclick="switchView('cards')"
+                >
+                  <i class="fas fa-th-large"></i>
+                  Cards
+                </button>
+                <button
+                  class="toggle-btn"
+                  id="calendarViewBtn"
+                  onclick="switchView('calendar')"
+                >
+                  <i class="fas fa-calendar"></i>
+                  Calendar
+                </button>
+              </div>
+            </div>
+
+            <!-- Timeline View -->
+            <div class="events-container" id="timelineView">
+              <div class="timeline-container" id="timelineContainer">
+                <!-- Timeline will be populated here -->
+              </div>
+            </div>
+
+            <!-- Card View -->
+            <div class="events-container" id="cardView" style="display: none">
+              <div class="event-cards-grid" id="eventCardsContainer">
+                <!-- Event cards will be populated here -->
+              </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div
+              class="events-container"
+              id="calendarView"
+              style="display: none"
+            >
+              <div class="mini-calendar" id="miniCalendar">
+                <!-- Mini calendar will be populated here -->
+              </div>
+            </div>
+
+            <!-- Enhanced Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none">
+              <div class="empty-icon">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <h3>No Events or Notices</h3>
+              <p>
+                Start engaging your community by creating your first event or
+                important notice
+              </p>
+              <button class="btn btn-primary" onclick="openAddEventModal()">
+                <i class="fas fa-plus-circle"></i>
+                Create First Event
+              </button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+              <div class="events-info">
+                <span id="eventsInfo">Showing 0 events</span>
+              </div>
+              <div class="pagination" id="pagination">
+                <!-- Pagination will be generated here -->
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add/Edit Event Modal -->
+    <div class="modal-overlay" id="eventModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="eventModalTitle">Create Event</h3>
+          <button class="modal-close" onclick="closeEventModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="eventForm" class="event-form">
+            <div class="form-grid-two-column">
+              <div class="form-group">
+                <label class="form-label" for="eventTitle">Title *</label>
+                <input
+                  type="text"
+                  id="eventTitle"
+                  name="title"
+                  class="form-input"
+                  required
+                  placeholder="Enter event title"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventType">Type *</label>
+                <select id="eventType" name="type" class="form-select" required>
+                  <option value="">Select Type</option>
+                  <option value="Event">Event</option>
+                  <option value="Notice">Notice</option>
+                  <option value="Announcement">Announcement</option>
+                  <option value="Holiday">Holiday</option>
+                  <option value="Exam">Exam Notice</option>
+                  <option value="Meeting">Meeting</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventDate">Date *</label>
+                <input
+                  type="date"
+                  id="eventDate"
+                  name="date"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventTime">Time</label>
+                <input
+                  type="time"
+                  id="eventTime"
+                  name="time"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventPriority">Priority *</label>
+                <select
+                  id="eventPriority"
+                  name="priority"
+                  class="form-select"
+                  required
+                >
+                  <option value="Medium">Medium Priority</option>
+                  <option value="High">High Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventStatus">Status *</label>
+                <select
+                  id="eventStatus"
+                  name="status"
+                  class="form-select"
+                  required
+                >
+                  <option value="Published">Published</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventLocation"
+                  >Location/Venue</label
+                >
+                <input
+                  type="text"
+                  id="eventLocation"
+                  name="location"
+                  class="form-input"
+                  placeholder="e.g., Main Auditorium, Online"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="eventDuration"
+                  >Duration (hours)</label
+                >
+                <input
+                  type="number"
+                  id="eventDuration"
+                  name="duration"
+                  class="form-input"
+                  min="0.5"
+                  max="24"
+                  step="0.5"
+                  placeholder="e.g., 2"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eventDescription"
+                >Description *</label
+              >
+              <textarea
+                id="eventDescription"
+                name="description"
+                class="form-textarea"
+                rows="4"
+                required
+                placeholder="Provide detailed information about the event or notice"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eventTags"
+                >Tags (comma-separated)</label
+              >
+              <input
+                type="text"
+                id="eventTags"
+                name="tags"
+                class="form-input"
+                placeholder="e.g., academic, cultural, sports, urgent"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="eventContact"
+                >Contact Information</label
+              >
+              <textarea
+                id="eventContact"
+                name="contact"
+                class="form-textarea"
+                rows="2"
+                placeholder="Contact person, phone number, email"
+              ></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeEventModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            form="eventForm"
+            class="btn btn-primary"
+            id="saveEventBtn"
+          >
+            <i class="fas fa-save"></i>
+            Save Event
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">Event Details</h3>
+          <button class="modal-close" onclick="closeDetailsModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="event-details" id="eventDetailsContent">
+            <!-- Event details will be populated here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeDetailsModal()"
+          >
+            Close
+          </button>
+          <button type="button" class="btn btn-success" onclick="shareEvent()">
+            <i class="fas fa-share"></i>
+            Share Event
+          </button>
+          <button type="button" class="btn btn-primary" id="editFromDetailsBtn">
+            <i class="fas fa-edit"></i>
+            Edit Event
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal modal-small">
+        <div class="modal-header">
+          <h3 class="modal-title">Confirm Deletion</h3>
+          <button class="modal-close" onclick="closeDeleteModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="delete-confirmation">
+            <div class="delete-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <p><strong>Are you sure you want to delete this event?</strong></p>
+            <p class="delete-warning">
+              This action is permanent and cannot be undone.
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeDeleteModal()"
+          >
+            Cancel
+          </button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+            <i class="fas fa-trash"></i>
+            Delete Event
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="common-header.js"></script>
+    <script src="localStorage-manager.js"></script>
+    <script src="events.js"></script>
+  </body>
+</html>
